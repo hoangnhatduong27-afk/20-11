@@ -1233,78 +1233,59 @@
 
     <script>
         // .textLetter text h2
-        let indexText = 0;
-        let textLetter = document.querySelector('.textLetter h2');
-        const textLetterH2 = "Kính gửi thầy cô!";
-        let timoutTextLetter;
+        // .textLetter text h2
+let indexText = 0;
+let textLetter = document.querySelector('.textLetter h2');
+const textLetterH2 = "Kính gửi thầy cô!";
+let timoutTextLetter;
 
-        function textCharLetter() {
-            if (indexText < textLetterH2.length) {
-                textLetter.textContent += textLetterH2[indexText];
-                indexText++;
-                setTimeout(indexText, 100);
-            }
-            else {
-                clearInterval(timoutTextLetter);
-                setTimeout(() => {
-                    funcTimeoutLetterContent()
-                }, 500)
-            }
-        }
+function textCharLetter() {
+    if (indexText < textLetterH2.length) {
+        textLetter.textContent += textLetterH2[indexText];
+        indexText++;
+        // Đã xóa bỏ dòng setTimeout(indexText, 100) bị lỗi
+    } else {
+        clearInterval(timoutTextLetter);
+        setTimeout(() => {
+            funcTimeoutLetterContent();
+        }, 500);
+    }
+}
+
         function funcTimeoutLetter() {
             indexText = 0; // Reset indexText
             textLetter.textContent = ''; // Xóa nội dung hiện tại của textLetter
             clearInterval(timoutTextLetter);
             timoutTextLetter = setInterval(() => {
                 textCharLetter();
-            }, 20)
+            }, 100); // Tăng tốc độ đánh máy lên 100ms (tùy chỉnh)
         }
-
+        
         // chữ của thư bạn muốn gửi
         let indexTextContent = 0;
         let textLetterContent = document.querySelector('.contentLetter');
         const textLetterP = "Hôm nay là ngày 20/11/2025. Nhân ngày tôn vinh những “người lái đò”, em xin gửi tới thầy/cô lời tri ân sâu sắc. Cảm ơn thầy/cô đã dành cả trái tim và tuổi trẻ để dẫn dắt chúng em trưởng thành từng ngày. Chúc thầy/cô luôn mạnh khỏe, tràn đầy nhiệt huyết và mãi mãi được đong đầy yêu thương từ bao thế hệ học trò.";
         let timoutTextLetterContent;
+        
         function textCharLetterContent() {
             if (indexTextContent < textLetterP.length) {
                 textLetterContent.textContent += textLetterP[indexTextContent];
                 indexTextContent++;
-                setTimeout(indexTextContent, 1);
-            }
-            else {
-                clearInterval(timoutTextLetterContent)
-
+                // Đã xóa bỏ dòng setTimeout(indexTextContent, 1) bị lỗi
+            } else {
+                clearInterval(timoutTextLetterContent);
             }
         }
+        
         function funcTimeoutLetterContent() {
-            indexTextContent = 0; // Reset indexTextContent
-            textLetterContent.textContent = ''; // Xóa nội dung hiện tại của textLetter
+            indexTextContent = 0;
+            textLetterContent.textContent = '';
             clearInterval(timoutTextLetterContent);
             timoutTextLetterContent = setInterval(() => {
                 textCharLetterContent();
-            }, 50)
+            }, 50); // Tốc độ đánh máy cho nội dung, có thể chỉnh 50ms (tùy chỉnh)
         }
-        $(document).ready(function () {
-            $('.valentines').mouseenter(function () {
-                $('.card').stop().animate({
-                    top: '-90px'
-                }, 'slow');
-            }).mouseleave(function () {
-                $('.card').stop().animate({
-                    top: 0
-                }, 'slow');
-            });
-
-            $('.card').click(function () {
-                $('.box-content').addClass('active');
-                $(".wrapperLetterForm").fadeIn()
-                funcTimeoutLetter();
-            });
-
-            $('.fa-xmark').click(function () {
-                $('.wrapperLetterForm').css('display', 'none');
-            });
-        });
+        
         var leafOne = document.querySelector('.leafOne');
         var stickLine = document.querySelector('.stickLine');
         var leafTwo = document.querySelector('.leafTwo');
