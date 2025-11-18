@@ -1232,25 +1232,24 @@
     </script>
 
     <script>
-        // .textLetter text h2
-        // .textLetter text h2
-let indexText = 0;
-let textLetter = document.querySelector('.textLetter h2');
-const textLetterH2 = "Dear teachers!";
-let timoutTextLetter;
+// .textLetter text h2
+        let indexText = 0;
+        let textLetter = document.querySelector('.textLetter h2');
+        const textLetterH2 = "Dear teachers!";
+        let timoutTextLetter;
 
-function textCharLetter() {
-    if (indexText < textLetterH2.length) {
-        textLetter.textContent += textLetterH2[indexText];
-        indexText++;
-        // Đã xóa bỏ dòng setTimeout(indexText, 100) bị lỗi
-    } else {
-        clearInterval(timoutTextLetter);
-        setTimeout(() => {
-            funcTimeoutLetterContent();
-        }, 500);
-    }
-}
+        function textCharLetter() {
+            if (indexText < textLetterH2.length) {
+                textLetter.textContent += textLetterH2[indexText];
+                indexText++;
+                // Đã xóa bỏ dòng setTimeout(indexText, 100) bị lỗi
+            } else {
+                clearInterval(timoutTextLetter);
+                setTimeout(() => {
+                    funcTimeoutLetterContent();
+                }, 500);
+            }
+        }
 
         function funcTimeoutLetter() {
             indexText = 0; // Reset indexText
@@ -1260,13 +1259,13 @@ function textCharLetter() {
                 textCharLetter();
             }, 100); // Tăng tốc độ đánh máy lên 100ms (tùy chỉnh)
         }
-        
+
         // chữ của thư bạn muốn gửi
         let indexTextContent = 0;
         let textLetterContent = document.querySelector('.contentLetter');
         const textLetterP = "It is November 20th — a special day for us to show our heartfelt gratitude to our teachers. Thank you for guiding us with dedication, patience, and all the love in your hearts. Thank you for spending your precious youth helping us grow. We wish you good health, endless enthusiasm, and the warmth of love and respect from all the students you lead.";
         let timoutTextLetterContent;
-        
+
         function textCharLetterContent() {
             if (indexTextContent < textLetterP.length) {
                 textLetterContent.textContent += textLetterP[indexTextContent];
@@ -1276,7 +1275,7 @@ function textCharLetter() {
                 clearInterval(timoutTextLetterContent);
             }
         }
-        
+
         function funcTimeoutLetterContent() {
             indexTextContent = 0;
             textLetterContent.textContent = '';
@@ -1285,7 +1284,35 @@ function textCharLetter() {
                 textCharLetterContent();
             }, 50); // Tốc độ đánh máy cho nội dung, có thể chỉnh 50ms (tùy chỉnh)
         }
-        
+        function funcTimeoutLetterContent() {
+            indexTextContent = 0; // Reset indexTextContent
+            textLetterContent.textContent = ''; // Xóa nội dung hiện tại của textLetter
+            clearInterval(timoutTextLetterContent);
+            timoutTextLetterContent = setInterval(() => {
+                textCharLetterContent();
+            }, 50)
+        }
+        $(document).ready(function () {
+            $('.valentines').mouseenter(function () {
+                $('.card').stop().animate({
+                    top: '-90px'
+                }, 'slow');
+            }).mouseleave(function () {
+                $('.card').stop().animate({
+                    top: 0
+                }, 'slow');
+            });
+
+            $('.card').click(function () {
+                $('.box-content').addClass('active');
+                $(".wrapperLetterForm").fadeIn()
+                funcTimeoutLetter();
+            });
+
+            $('.fa-xmark').click(function () {
+                $('.wrapperLetterForm').css('display', 'none');
+            });
+        });
         var leafOne = document.querySelector('.leafOne');
         var stickLine = document.querySelector('.stickLine');
         var leafTwo = document.querySelector('.leafTwo');
@@ -1356,6 +1383,7 @@ function textCharLetter() {
         });
 
     </script>
+    
     <script>
         function goNextPage() {
             window.location.href = "vutru/index2.html";
@@ -1364,5 +1392,11 @@ function textCharLetter() {
     </script>
 
 </body>
+    <audio id="backgroundMusic" autoplay loop>
+        <source src="./Clear Air.mp3" type="audio/mpeg">
+        Trình duyệt của bạn không hỗ trợ thẻ audio.
+    </audio>
+    <svg style="display: none;" id="theSvg" viewBox="-120 -30 240 180" enable-background="new 0 0 174 148"
+        xml:space="preserve">
 
 </html>
